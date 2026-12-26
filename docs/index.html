@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light" />
+  <title>独行工坊 SoloForge · 一人公司 AI 商业运营工作台</title>
+  <meta name="description" content="面向一人公司（OPC）与独立开发者的 AI 商业运营工作台：商机 PERT 含税报价、14 类合同红线审计、90 天现金流蒙特卡洛压测与多 Agent 交付审批。" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23101d1a'/%3E%3Cpath d='M6 23L16 6L26 23H20L16 16L12 23H6Z' fill='%2334d399'/%3E%3Crect x='9' y='25' width='14' height='3' rx='1.5' fill='%23d1fae5'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content" data-i18n="skip">跳转到主内容</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M4 17.5L12 4L20 17.5H15.2L12 11.8L8.8 17.5H4Z" fill="#34D399"/>
+            <rect x="6" y="19" width="12" height="2.4" rx="1.2" fill="#D1FAE5"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1 class="brand-title">
+            <span data-i18n="brandTitle">独行工坊 SoloForge</span>
+            <span class="brand-en" data-i18n="brandBadge">OPC Workbench v1.0</span>
+          </h1>
+          <p class="brand-sub" data-i18n="brandSub">一人公司 AI 商业运营工作台：PERT 智能报价、14 类合同红线体检、90 天现金流跑道压测与三 Agent 联合审批</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <span class="status-pill" id="engine-status">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span data-i18n="enginePill">离线引擎就绪 · 100% 浏览器本地运算</span>
+        </span>
+        <button type="button" class="btn btn-ghost-dark" id="btn-run-pipeline" data-i18n="runPipelineBtn">运行三 Agent 联合审批</button>
+        <button type="button" class="btn btn-ghost-dark" id="btn-lang-toggle" aria-label="Switch language">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell" id="main-content">
+    <!-- Top Live KPIs -->
+    <section class="kpi-strip" aria-label="实时运营指标">
+      <div class="kpi-card">
+        <div class="kpi-label" data-i18n="kpiQuoteLabel">当前标准含税报价 (P85)</div>
+        <div class="kpi-value tabular" id="kpi-quote">¥0</div>
+        <div class="kpi-meta" id="kpi-quote-meta">--</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label" data-i18n="kpiRiskLabel">合同红线风险评分</div>
+        <div class="kpi-value tabular" id="kpi-risk">0 / 100</div>
+        <div class="kpi-meta" id="kpi-risk-meta">--</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label" data-i18n="kpiCashLabel">压测最低现金 (P10)</div>
+        <div class="kpi-value tabular" id="kpi-cash">¥0</div>
+        <div class="kpi-meta" id="kpi-cash-meta">--</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label" data-i18n="kpiBenchLabel">12 组基准红线检出率</div>
+        <div class="kpi-value tabular" id="kpi-bench">100.0%</div>
+        <div class="kpi-meta" id="kpi-bench-meta">--</div>
+      </div>
+    </section>
+
+    <!-- Collapsible 3-Agent Pipeline Result Strip -->
+    <section class="pipeline-strip" id="pipeline-panel" hidden aria-live="polite">
+      <div class="card-head" style="margin-bottom:0.35rem;">
+        <div>
+          <h2 class="card-title" id="pipeline-title">三 Agent 联合审批结果</h2>
+          <p class="card-desc" id="pipeline-verdict"></p>
+        </div>
+        <div style="display:flex;align-items:center;gap:0.5rem;">
+          <span class="badge" id="pipeline-badge">--</span>
+          <button type="button" class="btn btn-sm" id="btn-close-pipeline" data-i18n="closeBtn">收起</button>
+        </div>
+      </div>
+      <div class="agent-steps" id="pipeline-steps"></div>
+    </section>
+
+    <!-- Single-row Accessible Tabs -->
+    <div class="tabs-bar">
+      <div class="tablist" role="tablist" aria-label="SoloForge 核心功能">
+        <button type="button" class="tab-btn" role="tab" id="tab-quote" aria-selected="true" tabindex="0">
+          <span data-i18n="tabQuote">商机与 PERT 报价</span>
+          <span class="tab-badge" id="badge-tab-quote">0</span>
+        </button>
+        <button type="button" class="tab-btn" role="tab" id="tab-audit" aria-selected="false" tabindex="-1">
+          <span data-i18n="tabAudit">合同红线体检</span>
+          <span class="tab-badge" id="badge-tab-audit">0</span>
+        </button>
+        <button type="button" class="tab-btn" role="tab" id="tab-cashflow" aria-selected="false" tabindex="-1">
+          <span data-i18n="tabCashflow">90 天现金流压测</span>
+          <span class="tab-badge" id="badge-tab-cashflow">90d</span>
+        </button>
+        <button type="button" class="tab-btn" role="tab" id="tab-bench" aria-selected="false" tabindex="-1">
+          <span data-i18n="tabBench">效能基准与架构</span>
+          <span class="tab-badge" id="badge-tab-bench">12</span>
+        </button>
+      </div>
+      <span class="kpi-meta" id="scenario-indicator"></span>
+    </div>
+
+    <!-- Panel 1: Quoting & PERT -->
+    <section role="tabpanel" id="panel-quote" aria-labelledby="tab-quote" tabindex="0">
+      <div class="panel-inner">
+        <div class="grid-2">
+          <!-- Input card -->
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title" data-i18n="quoteInputTitle">客户需求拆解（RFP / 微信简报）</h2>
+                <p class="card-desc" data-i18n="quoteInputDesc">选择真实 OPC 场景或直接粘贴客户需求，实时生成 PERT 三点工期与含税报价。</p>
+              </div>
+            </div>
+            <div class="chip-row" id="scenario-chips" role="group" aria-label="预设场景"></div>
+
+            <label class="field-label" for="rfp-input" data-i18n="rfpLabel">客户需求原文</label>
+            <textarea id="rfp-input" spellcheck="false"></textarea>
+
+            <div class="field-row">
+              <div>
+                <label class="field-label" for="day-rate-input" data-i18n="dayRateLabel">标准人天单价 (RMB)</label>
+                <input type="number" id="day-rate-input" min="300" max="20000" step="100" value="1600" class="tabular" />
+              </div>
+              <div>
+                <label class="field-label" for="direct-cost-input" data-i18n="directCostLabel">直接云/API/外包成本 (RMB)</label>
+                <input type="number" id="direct-cost-input" min="0" max="500000" step="200" value="4200" class="tabular" />
+              </div>
+            </div>
+
+            <div class="toolbar">
+              <button type="button" class="btn btn-primary" id="btn-export-md" data-i18n="exportMd">导出 Markdown 报价单</button>
+              <button type="button" class="btn" id="btn-export-csv" data-i18n="exportCsv">导出 CSV 工期表</button>
+            </div>
+
+            <div id="scope-traps-box" style="margin-top:0.9rem;"></div>
+          </div>
+
+          <!-- Output tiers + tax -->
+          <div style="display:grid;gap:1rem;min-width:0;">
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title" data-i18n="tierTitle">三档含税报价方案</h2>
+                  <p class="card-desc" id="pert-summary-line">--</p>
+                </div>
+              </div>
+              <div class="grid-3" id="tier-cards"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title" data-i18n="taxTitle">中国财税口径净到手对比（基于标准版）</h2>
+                  <p class="card-desc" data-i18n="taxDesc">对比个体户/小规模 1% 普票、3% 征收率与一般纳税人 6% 专票，避免客户临时索要专票吃掉利润。</p>
+                </div>
+              </div>
+              <div tabindex="0" role="region" aria-labelledby="tax-table-cap" class="table-wrapper">
+                <table class="data-table">
+                  <caption id="tax-table-cap" data-i18n="taxCaption">税率与净到手测算明细（估算口径，以当地税务机关核定为准）</caption>
+                  <thead id="tax-thead"></thead>
+                  <tbody id="tax-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PERT breakdown table -->
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title" data-i18n="pertTableTitle">PERT 三点工期拆解明细</h2>
+              <p class="card-desc" data-i18n="pertTableDesc">期望工期 E = (O + 4M + P) / 6；单模块标准差 SD = (P - O) / 6；总标准差按独立工作流方差和开方。</p>
+            </div>
+          </div>
+          <div tabindex="0" role="region" aria-labelledby="pert-table-cap" class="table-wrapper">
+            <table class="data-table">
+              <caption id="pert-table-cap" data-i18n="pertCaption">交付模块与工期方差表</caption>
+              <thead id="pert-thead"></thead>
+              <tbody id="pert-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Panel 2: Contract Audit -->
+    <section role="tabpanel" id="panel-audit" aria-labelledby="tab-audit" hidden="until-found">
+      <div class="panel-inner">
+        <div class="grid-2">
+          <div class="card sticky-panel">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title" data-i18n="auditInputTitle">合同红线实时体检（14 类风险规则）</h2>
+                <p class="card-desc" data-i18n="auditInputDesc">粘贴中文或英文外包合同片段，自动高亮陷阱条款并生成可复制的替换文本。</p>
+              </div>
+            </div>
+            <div class="chip-row" id="audit-scenario-chips" role="group" aria-label="合同预设"></div>
+            <label class="field-label" for="contract-input" data-i18n="contractLabel">合同原文片段</label>
+            <textarea id="contract-input" style="min-height:150px;" spellcheck="false"></textarea>
+            <div style="margin-top:0.75rem;">
+              <div class="field-label" data-i18n="highlightLabel">命中高亮预览</div>
+              <div class="contract-preview" id="contract-highlight"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title" data-i18n="auditScoreTitle">风险评估与修改建议</h2>
+                <p class="card-desc" id="audit-verdict-text">--</p>
+              </div>
+              <div id="audit-count-badges" style="display:flex;gap:0.35rem;flex-wrap:wrap;"></div>
+            </div>
+            <div class="risk-meter">
+              <div class="risk-track"><div class="risk-fill" id="risk-fill" style="width:0%"></div></div>
+              <div class="risk-score-num tabular" id="risk-score-num">0/100</div>
+            </div>
+            <div class="finding-list" id="finding-list"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title" data-i18n="milestoneTitle">建议 30 / 40 / 30 安全分期付款方案</h2>
+              <p class="card-desc" id="milestone-desc">--</p>
+            </div>
+          </div>
+          <div class="milestone-grid" id="milestone-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Panel 3: Cashflow Runway -->
+    <section role="tabpanel" id="panel-cashflow" aria-labelledby="tab-cashflow" hidden="until-found">
+      <div class="panel-inner">
+        <div class="grid-2">
+          <div class="card sticky-panel">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title" data-i18n="cfControlTitle">回款压力测试参数</h2>
+                <p class="card-desc" data-i18n="cfControlDesc">使用与 Python 后端一致的 Mulberry32 确定性蒙特卡洛引擎（400 条路径），实时测算断流日。</p>
+              </div>
+            </div>
+
+            <div class="chip-row" id="cf-preset-chips">
+              <button type="button" class="btn-chip active" data-delay="0" data-target="largest" data-shock="0" data-i18n="cfPresetBase">基准情景</button>
+              <button type="button" class="btn-chip" data-delay="30" data-target="largest" data-shock="0" data-i18n="cfPreset30">大客户延期 30 天</button>
+              <button type="button" class="btn-chip" data-delay="45" data-target="top2" data-shock="0" data-i18n="cfPreset45">双客户延期 45 天</button>
+              <button type="button" class="btn-chip" data-delay="60" data-target="all_overdue" data-shock="25" data-i18n="cfPreset60">逾期+60天且成本+25%</button>
+            </div>
+
+            <div class="field-row">
+              <div>
+                <label class="field-label" for="cf-opening" data-i18n="cfOpening">当前可用现金 (RMB)</label>
+                <input type="number" id="cf-opening" min="0" step="2000" value="30000" class="tabular" />
+              </div>
+              <div>
+                <label class="field-label" for="cf-reserve" data-i18n="cfReserve">安全现金红线 (RMB)</label>
+                <input type="number" id="cf-reserve" min="0" step="2000" value="25000" class="tabular" />
+              </div>
+            </div>
+
+            <div style="margin-top:0.75rem;">
+              <label class="field-label" for="cf-delay" id="cf-delay-label">延期天数：0 天</label>
+              <div class="slider-row">
+                <input type="range" id="cf-delay" min="0" max="60" step="5" value="0" />
+                <select id="cf-target" style="max-width:170px;" aria-label="延期目标">
+                  <option value="largest" data-i18n="targetLargest">最大金额应收款</option>
+                  <option value="top2" data-i18n="targetTop2">前两大客户</option>
+                  <option value="all_overdue" data-i18n="targetOverdue">全部已逾期款</option>
+                </select>
+              </div>
+            </div>
+
+            <div style="margin-top:0.7rem;">
+              <label class="field-label" for="cf-shock" id="cf-shock-label">月度固定成本冲击：+0%</label>
+              <input type="range" id="cf-shock" min="0" max="40" step="5" value="0" style="width:100%;accent-color:var(--accent);" />
+            </div>
+
+            <div id="cf-actions-box" style="margin-top:0.85rem;display:grid;gap:0.45rem;"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title" data-i18n="cfChartTitle">90 天现金流蒙特卡洛置信区间（P10 / P50 / P90）</h2>
+                <p class="card-desc" id="cf-chart-sub">--</p>
+              </div>
+            </div>
+            <div class="chart-box" id="cf-chart"></div>
+            <div class="legend-row" id="cf-legend"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title" data-i18n="agingTitle">应收账龄分布与台账明细</h2>
+              <p class="card-desc" data-i18n="agingDesc">点击“标记已回款”可立即观察对 90 天现金跑道的影响。</p>
+            </div>
+            <button type="button" class="btn btn-sm" id="btn-reset-ledger" data-i18n="resetLedger">重置示例台账</button>
+          </div>
+          <div class="aging-grid" id="aging-grid" style="margin-bottom:0.85rem;"></div>
+          <div tabindex="0" role="region" aria-labelledby="ar-table-cap" class="table-wrapper">
+            <table class="data-table">
+              <caption id="ar-table-cap" data-i18n="arCaption">在途应收款清单（基准日期：2027-01-01）</caption>
+              <thead id="ar-thead"></thead>
+              <tbody id="ar-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Panel 4: Benchmark & Architecture -->
+    <section role="tabpanel" id="panel-bench" aria-labelledby="tab-bench" hidden="until-found">
+      <div class="panel-inner">
+        <div class="grid-4" id="bench-kpis"></div>
+
+        <div class="grid-equal">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title" data-i18n="archTitle">三 Agent 协同与双模引擎架构</h2>
+                <p class="card-desc" data-i18n="archDesc">离线确定性引擎保障 100% 稳定可用；配置兼容 Key 后可无感切换 Qwen/DeepSeek 增强建议。</p>
+              </div>
+            </div>
+            <div class="chart-box" id="arch-diagram"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title" data-i18n="benchChartTitle">12 组用例单案处理耗时分布（ms）</h2>
+                <p class="card-desc" id="bench-note">--</p>
+              </div>
+            </div>
+            <div class="chart-box" id="bench-chart"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title" data-i18n="benchTableTitle">12 组一人公司效能基准明细</h2>
+              <p class="card-desc" data-i18n="benchTableDesc">可复现回归测试集：本地运行 python -m soloforge bench 可输出相同校验结果。</p>
+            </div>
+          </div>
+          <div tabindex="0" role="region" aria-labelledby="bench-table-cap" class="table-wrapper">
+            <table class="data-table">
+              <caption id="bench-table-cap" data-i18n="benchCaption">红线 Recall / Precision 与范围隐患捕获明细</caption>
+              <thead id="bench-thead"></thead>
+              <tbody id="bench-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span data-i18n="footerNote">独行工坊 SoloForge · MIT 开源 · 面向中国一人公司（OPC）与独立开发者的本地优先运营工作台。</span>
+    <span>
+      <a href="https://github.com/baijl9924/soloforge-opc" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
+      &nbsp;|&nbsp;
+      <a href="https://github.com/baijl9924/soloforge-opc/blob/main/OPC_PROPOSAL_CN.md" target="_blank" rel="noopener noreferrer" data-i18n="footerProposal">参赛方案书</a>
+    </span>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

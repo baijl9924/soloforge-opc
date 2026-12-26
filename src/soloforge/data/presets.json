@@ -1,0 +1,138 @@
+{
+  "scenarios": [
+    {
+      "id": "rag-enterprise",
+      "name_zh": "企业私域 RAG 知识库外包",
+      "name_en": "Enterprise Private RAG Knowledge Base",
+      "industry_zh": "B2B 企业服务",
+      "industry_en": "B2B SaaS",
+      "day_rate": 1600,
+      "direct_cost": 4200,
+      "rfp_zh": "需要给一家 80 人制造企业搭建私有部署 RAG 知识库系统：支持 PDF/Word/Excel 工艺手册解析入库、向量检索与引用溯源问答、基于 RBAC 的部门权限隔离、管理后台上传与日志审计、Docker 一键部署及员工操作手册。最好顺便对接企业微信机器人，还要免费帮我们把历史 500 份扫描 PDF 清洗好，后续再看情况加个工单模块，上线后最好长期免费维护。",
+      "rfp_en": "Build an on-prem RAG knowledge base for an 80-person manufacturer: PDF/Word/Excel manual parsing, vector search with citation tracing, RBAC department permissions, admin audit console, Docker deployment, and user manual. Also connect WeCom bot, clean 500 legacy scanned PDFs for free, maybe add a ticket module later, and keep free long-term maintenance.",
+      "contract_zh": "第一条 项目成果在合同签署之日，所有知识产权及源码即自动归甲方所有。第二条 乙方须按甲方满意为止进行验收，验收标准由甲方最终解释权决定。第三条 全部费用验收合格后 90 个自然日内支付，不设预付款。第四条 乙方需提供永久免费维护和升级服务，并承诺无限次修改需求。第五条 若发生任何违约，乙方承担无限连带责任，每逾期一日按合同额 1% 支付违约金。第六条 含全部服务器、域名及大模型 API Token 费用，口头通知变更具有同等效力，争议由甲方所在地法院管辖。",
+      "contract_en": "1. Client assigns all IP upon creation prior to full payment. 2. Acceptance is at Client's sole discretion until client is satisfied. 3. 100% upon final acceptance, Net 90 payment terms. 4. Perpetual free maintenance and unlimited revisions. 5. Unlimited liability including indirect and consequential damages, liquidated damages 1% per day. 6. All cloud and API costs included, verbal change orders are binding, exclusive jurisdiction of client court."
+    },
+    {
+      "id": "crossborder-store",
+      "name_zh": "跨境品牌独立站定制",
+      "name_en": "Cross-Border DTC Storefront",
+      "industry_zh": "跨境电商",
+      "industry_en": "E-Commerce",
+      "day_rate": 1400,
+      "direct_cost": 2600,
+      "rfp_zh": "做一个面向北美和欧洲市场的独立站定制：多语言（英/德/法）切换、多币种结算对接 Stripe/PayPal、商品详情与 SEO 结构化标签、邮件营销自动化触发、订单物流追踪面板和后台管理。另外想看看能不能直接搬运竞品 300 个 SKU 图片，上线前帮我们把 TikTok 广告投放素材也做掉，尽量下个月赶黑五前上线。",
+      "rfp_en": "Custom DTC storefront for North America & EU: EN/DE/FR localization, Stripe/PayPal multi-currency checkout, SEO schema product pages, automated email triggers, order tracking dashboard, and admin portal. Also migrate 300 competitor SKUs and prepare TikTok ad creatives before Black Friday.",
+      "contract_zh": "第一条 甲方收到上游经销商款项后再向乙方结算，账期 120 个自然日，并实行零首付。第二条 开发过程中产生的所有知识产权均归甲方所有。第三条 若因甲方自身规划变更，甲方随时有权单方解除合同且不予支付已完工作费用。第四条 乙方承诺 2 年内不得为其他跨境电商客户承接同类项目。第五条 税费全部由乙方承担。",
+      "contract_en": "1. Pay when paid after upstream distributor settles, Net 120, zero deposit. 2. Upon creation client owns all IP. 3. Client may terminate at any time without compensation. 4. Non-compete 2 years restricting similar e-commerce clients. 5. All taxes borne solely by contractor."
+    },
+    {
+      "id": "wechat-miniprogram",
+      "name_zh": "微信小程序预约 + 后台",
+      "name_en": "WeChat Mini Program Booking + Admin",
+      "industry_zh": "本地生活",
+      "industry_en": "Local Services",
+      "day_rate": 1300,
+      "direct_cost": 1800,
+      "rfp_zh": "连锁普拉提工作室需要一套微信小程序预约系统：课程表展示与预约核销、微信支付次卡/月卡购买、教练排班与提成统计、短信/订阅消息提醒、管理后台与数据看板导出 Excel。最好再免费送个会员裂变分销功能，上线后质保两年免费改版。",
+      "rfp_en": "Pilates studio chain needs a WeChat Mini Program: class booking and check-in, WeChat Pay class-pack/membership checkout, instructor scheduling and commission report, push notifications, and admin dashboard with Excel export. Plus free viral referral feature and 2-year free redesign warranty.",
+      "contract_zh": "第一条 乙方须保证小程序永久免费技术支持，质保期为 24 个月。第二条 交付后无条件通过前若甲方不满意，乙方须无限次返工。第三条 违约金按合同全额 40% 计算，微信群变更需求无需书面确认。第四条 本项目全部合同额于上线验收合格后一次性支付。乙方需开具发票，税率及增值税类型双方另行商议。",
+      "contract_en": "1. Perpetual free support with 24-month warranty. 2. Unlimited revisions until client is satisfied. 3. Penalty equal to 40% contract value and verbal change orders are binding. 4. 100% upon final acceptance. Invoice VAT details TBD."
+    },
+    {
+      "id": "iot-algo",
+      "name_zh": "硬件固件联调与视觉算法交付",
+      "name_en": "Edge Firmware & Vision Algorithm Delivery",
+      "industry_zh": "智能硬件",
+      "industry_en": "IoT & Edge AI",
+      "day_rate": 2000,
+      "direct_cost": 5500,
+      "rfp_zh": "给桌面级缺陷检测设备做边缘端视觉算法优化与固件通信联调：YOLOv8/ONNX 量化部署到 RK3588、串口/MQTT 协议对接上位机、推理帧率达 25 FPS 并输出检测报表、现场标定工具脚本、交付完整源码与技术文档。客户说后面可能还要适配另一款芯片，但先不给样机，预算先按固定总价报。",
+      "rfp_en": "Edge vision optimization & firmware protocol integration for desktop defect inspection: YOLOv8/ONNX quantization on RK3588, UART/MQTT bridge to host PC, 25 FPS target with inspection reports, calibration scripts, full source code & docs. Client may add a second chip later without providing hardware samples yet.",
+      "contract_zh": "第一条 本合同签约付款 30%，联调测试通过付 40%，双方按附件《性能验收清单》在 5 个工作日内验收合格并结清 30% 尾款后，知识产权与完整源码归甲方。第二条 累计赔偿上限不超过甲方已付费用总额，不包含间接损失。第三条 提供 90 个自然日免费缺陷修复，超出范围按变更单 2000 元/人天计费。第四条 双方开具 1% 小规模增值税普通发票，云服务器与样机寄送由甲方承担，逾期违约金对等为日万分之五。",
+      "contract_en": "1. Payment schedule is 30% upfront, 40% at staging demo, 30% after 5-business-day checklist acceptance; IP and source transfer upon full payment. 2. Total liability capped at fees actually paid, excluding consequential damages. 3. 90-day bug-fix warranty; out-of-scope work via signed CR at RMB 2000/day. 4. 1% VAT normal invoice, client covers hardware samples and cloud, symmetric 0.05%/day late fee."
+    }
+  ],
+  "default_ledger": {
+    "as_of": "2027-01-01",
+    "opening_cash": 30000,
+    "safety_reserve": 25000,
+    "monthly_fixed_costs": [
+      { "name_zh": "个人生活/房租/社保基础线", "name_en": "Living, Rent & Social Insurance", "amount": 13500 },
+      { "name_zh": "云服务器/域名/备份", "name_en": "Cloud Hosting & Domains", "amount": 2600 },
+      { "name_zh": "LLM API/开发工具订阅", "name_en": "LLM API & Dev Tools", "amount": 2700 },
+      { "name_zh": "代理记账与税费预留", "name_en": "Bookkeeping & Tax Reserve", "amount": 2200 }
+    ],
+    "receivables": [
+      {
+        "id": "REC-101",
+        "client_zh": "华东精密智造",
+        "client_en": "Huadong Precision",
+        "project_zh": "质检看板一期尾款",
+        "project_en": "QC Dashboard Phase 1 Final",
+        "amount": 32000,
+        "due_date": "2026-10-25",
+        "status": "overdue",
+        "risk": "high"
+      },
+      {
+        "id": "REC-102",
+        "client_zh": "栖云跨境电商",
+        "client_en": "Qiyun Cross-Border",
+        "project_zh": "独立站结账优化中期款",
+        "project_en": "Storefront Checkout Milestone 2",
+        "amount": 22000,
+        "due_date": "2026-11-20",
+        "status": "overdue",
+        "risk": "medium"
+      },
+      {
+        "id": "REC-103",
+        "client_zh": "明澈运动工作室",
+        "client_en": "Mingche Pilates Studio",
+        "project_zh": "小程序预约二期上线款",
+        "project_en": "Mini Program Booking Phase 2",
+        "amount": 16500,
+        "due_date": "2026-12-20",
+        "status": "overdue",
+        "risk": "low"
+      },
+      {
+        "id": "REC-104",
+        "client_zh": "沪新医疗信息",
+        "client_en": "Huxin Health Tech",
+        "project_zh": "内部 RAG 知识库验收尾款",
+        "project_en": "Internal RAG Final Acceptance",
+        "amount": 48000,
+        "due_date": "2027-01-18",
+        "status": "pending",
+        "risk": "medium"
+      },
+      {
+        "id": "REC-105",
+        "client_zh": "领航物联网实验室",
+        "client_en": "Pilot IoT Lab",
+        "project_zh": "固件协议重构首付款",
+        "project_en": "Firmware Protocol Deposit",
+        "amount": 28000,
+        "due_date": "2027-02-18",
+        "status": "pending",
+        "risk": "low"
+      }
+    ]
+  },
+  "benchmark_cases": [
+    { "id": "BC01", "name_zh": "企业 RAG 知识库外包", "name_en": "Enterprise RAG KB", "manual_min": 145, "planted_redlines": ["RL01", "RL02", "RL03", "RL04", "RL05", "RL06", "RL08", "RL09", "RL11", "RL12", "RL13"], "scenario_id": "rag-enterprise" },
+    { "id": "BC02", "name_zh": "跨境品牌独立站定制", "name_en": "Cross-Border DTC Store", "manual_min": 130, "planted_redlines": ["RL02", "RL04", "RL07", "RL09", "RL10", "RL14"], "scenario_id": "crossborder-store" },
+    { "id": "BC03", "name_zh": "微信小程序预约+后台", "name_en": "WeChat Mini Program", "manual_min": 115, "planted_redlines": ["RL03", "RL05", "RL06", "RL08", "RL09", "RL12", "RL14"], "scenario_id": "wechat-miniprogram" },
+    { "id": "BC04", "name_zh": "边缘视觉与固件联调(合规稿)", "name_en": "Edge Vision (Clean Draft)", "manual_min": 100, "planted_redlines": [], "scenario_id": "iot-algo" },
+    { "id": "BC05", "name_zh": "SaaS 多租户数据中台", "name_en": "Multi-Tenant Data Hub", "manual_min": 150, "rfp_zh": "搭建 SaaS 多租户数据分析后台：RBAC 权限、ETL 定时同步、图表大屏看板、Excel/PDF 导出、Docker 部署、API 文档。", "contract_zh": "合同签署之日所有知识产权归甲方。验收标准由甲方最终解释权决定。账期 90 个自然日付款。", "planted_redlines": ["RL02", "RL03", "RL04"] },
+    { "id": "BC06", "name_zh": "财税发票 OCR 自动化脚本", "name_en": "Invoice OCR Automation", "manual_min": 85, "rfp_zh": "定制 Python 发票 OCR 识别与台账汇总工具：批量解析 PDF/图片、字段校验、导出 Excel、部署文档，免费洗历史 2000 张单据。", "contract_zh": "全部费用验收后支付，零首付。含全部大模型 API Token 费用。税费全部由乙方承担。", "planted_redlines": ["RL09", "RL11", "RL14"] },
+    { "id": "BC07", "name_zh": "高校实验室科研可视化平台", "name_en": "University Research Viz", "manual_min": 110, "rfp_zh": "科研数据 Web 可视化平台：数据上传解析、交互式折线/热力图看板、权限登录、Docker 部署及操作手册。", "contract_zh": "甲方随时有权单方解除合同且不予支付已完工作费用。违约金按合同全额 50% 计算。", "planted_redlines": ["RL06", "RL07"] },
+    { "id": "BC08", "name_zh": "制造业设备巡检 H5 应用", "name_en": "Factory Inspection H5", "manual_min": 120, "rfp_zh": "工厂移动端 H5 巡检应用：扫码报修、图片上传、工单流程审批、消息推送、管理后台。", "contract_zh": "收到上游业主款项后再结算，背靠背付款。永久免费维护升级。禁止为其他制造客户承接同类项目。", "planted_redlines": ["RL04", "RL05", "RL10"] },
+    { "id": "BC09", "name_zh": "出海 SaaS AI 客服插件", "name_en": "Global SaaS AI Support Widget", "manual_min": 135, "rfp_zh": "Multi-language AI support widget with vector search, Stripe subscription billing, admin analytics, webhook API integration, and deployment guide.", "contract_zh": "Unlimited liability including indirect and consequential damages. Net 90 terms. Verbal change orders are binding.", "planted_redlines": ["RL01", "RL04", "RL12"] },
+    { "id": "BC10", "name_zh": "医疗器械合规文档检索助手", "name_en": "MedTech Compliance Copilot", "manual_min": 160, "rfp_zh": "内部合规文档检索与审阅助手：PDF 文档解析、RAG 引用溯源、审计日志、私有部署 Docker、培训手册。", "contract_zh": "每逾期一日按合同额 0.5% 支付违约金。争议由甲方所在地法院管辖。无限制免费返工。", "planted_redlines": ["RL06", "RL13"] },
+    { "id": "BC11", "name_zh": "社区团购对账与分佣系统", "name_en": "Group-Buy Settlement Engine", "manual_min": 125, "rfp_zh": "团长分佣对账系统：微信支付账单拉取、订单核销、Excel 财务导出、异常预警后台、短信通知。", "contract_zh": "全部款项验收合格后付款，质保期 36 个月。微信群变更需求无需书面确认。包税且不另行说明。", "planted_redlines": ["RL05", "RL09", "RL12", "RL14"] },
+    { "id": "BC12", "name_zh": "AI 会议纪要与飞书同步工具", "name_en": "AI Meeting Notes + Feishu Sync", "manual_min": 95, "rfp_zh": "企业内部会议转写与纪要同步工具：音视频解析、摘要提取、飞书多维表格 API 对接、Docker 部署文档。", "contract_zh": "本合同签署后甲方先付 30% 首付，测试通过付 40%，验收合格后 5 个工作日结清 30% 尾款；结清后知识产权归甲方。累计赔偿以已付款项为限。90 天免费修复缺陷，开具 1% 小规模普票。", "planted_redlines": [] }
+  ]
+}
